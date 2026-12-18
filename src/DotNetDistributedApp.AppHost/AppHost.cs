@@ -121,7 +121,7 @@ var api = builder
     .WithReference(events)
     .WaitFor(events);
 
-#pragma warning disable ASPIREMCP001 (suppress to allow use of experimental WithMcpServer() call)
+#pragma warning disable ASPIREMCP001 // WithMcpServer() is experimental
 var mcpServer = builder
     .AddProject<Projects.DotNetDistributedApp_McpServer>(ResourceNames.McpServer)
     .WithMcpServer()

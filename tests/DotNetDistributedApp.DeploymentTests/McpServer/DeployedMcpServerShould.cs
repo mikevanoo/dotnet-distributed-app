@@ -81,7 +81,7 @@ public class DeployedMcpServerShould(ClusterFixture clusterFixture) : IAsyncLife
     }
 
     [DeploymentFact]
-    public void IdentifyItself() => Client.ServerInfo.Name.Should().Be("DotNetDistributedApp.McpServer");
+    public void IdentifyItself() => (Client.ServerInfo?.Name).Should().Be("DotNetDistributedApp.McpServer");
 
     [DeploymentFact]
     public async Task ExposeExactlyTheThreeWeatherTools()

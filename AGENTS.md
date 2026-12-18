@@ -6,9 +6,9 @@ A .NET Aspire distributed application demonstrating real-world patterns for buil
 
 ## Tech Stack
 
-- .NET 10, C# 14, ASP.NET Core Minimal APIs
+- .NET 11, C# 15, ASP.NET Core Minimal APIs
 - .NET Aspire for orchestration and service defaults
-- Entity Framework Core 10 with PostgreSQL (snake_case naming convention)
+- Entity Framework Core 11 with PostgreSQL (snake_case naming convention)
 - Kafka with KafkaFlow for async messaging
 - Coravel for scheduled background jobs
 - Valkey (Redis-compatible) for output caching, HybridCache backing store, and distributed caching

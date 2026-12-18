@@ -51,7 +51,10 @@ apiDatabaseServer.WithPgAdmin(configureContainer =>
 var apiDatabase = apiDatabaseServer.AddDatabase(ResourceNames.ApiDatabase);
 
 var apiDatabaseMigrations = builder
-    .AddProject<Projects.DotNetDistributedApp_Api_Data_MigrationService>(ResourceNames.ApiDatabaseMigrations)
+    .AddDotnetProject(
+        ResourceNames.ApiDatabaseMigrations,
+        "../DotNetDistributedApp.Api.Data.MigrationService/DotNetDistributedApp.Api.Data.MigrationService.csproj"
+    )
     .WithReference(apiDatabase)
     .WithParentRelationship(apiDatabase)
     .WaitFor(apiDatabase)
@@ -73,7 +76,10 @@ var geoip = builder
 var geoipEndpoint = geoip.GetEndpoint("http");
 
 var spatialApi = builder
-    .AddProject<Projects.DotNetDistributedApp_SpatialApi>(ResourceNames.SpatialApi)
+    .AddDotnetProject(
+        ResourceNames.SpatialApi,
+        "../DotNetDistributedApp.SpatialApi/DotNetDistributedApp.SpatialApi.csproj"
+    )
     .WithHttpHealthCheck("/health")
     .WithUrl("/scalar", "API UI");
 
@@ -86,7 +92,10 @@ events.WithKafkaUI(configureContainer =>
 });
 
 var eventsConsumer = builder
-    .AddProject<Projects.DotNetDistributedApp_Events_Consumer>(ResourceNames.EventsConsumer)
+    .AddDotnetProject(
+        ResourceNames.EventsConsumer,
+        "../DotNetDistributedApp.Events.Consumer/DotNetDistributedApp.Events.Consumer.csproj"
+    )
     .WithReference(events)
     .WaitFor(events)
     .WithReference(apiDatabase)
@@ -94,7 +103,7 @@ var eventsConsumer = builder
     .PinToSingleReplica();
 
 var api = builder
-    .AddProject<Projects.DotNetDistributedApp_Api>(ResourceNames.Api)
+    .AddDotnetProject(ResourceNames.Api, "../DotNetDistributedApp.Api/DotNetDistributedApp.Api.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithUrls(ctx =>
@@ -123,7 +132,10 @@ var api = builder
 
 #pragma warning disable ASPIREMCP001 // WithMcpServer() is experimental
 var mcpServer = builder
-    .AddProject<Projects.DotNetDistributedApp_McpServer>(ResourceNames.McpServer)
+    .AddDotnetProject(
+        ResourceNames.McpServer,
+        "../DotNetDistributedApp.McpServer/DotNetDistributedApp.McpServer.csproj"
+    )
     .WithMcpServer()
 #pragma warning restore ASPIREMCP001
     .WithHttpHealthCheck("/health")
@@ -143,7 +155,10 @@ var mcpInspector = builder
 kubernetes.AddIngress("ingress").WithIngressClass("traefik").WithDefaultBackend(api.GetEndpoint("http"));
 
 var scheduledTasks = builder
-    .AddProject<Projects.DotNetDistributedApp_ScheduledTasks>(ResourceNames.ScheduledTasks)
+    .AddDotnetProject(
+        ResourceNames.ScheduledTasks,
+        "../DotNetDistributedApp.ScheduledTasks/DotNetDistributedApp.ScheduledTasks.csproj"
+    )
     .WithReference(apiDatabase)
     .WaitForCompletion(apiDatabaseMigrations)
     .PinToSingleReplica();
